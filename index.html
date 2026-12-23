@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 PHYSICS PRACTICAL — 3. POTENTIOMETER: COMPARISON OF EMFs (மின்னழுத்தமானி — மின்னியக்கு விசைகளை ஒப்பிடுதல்)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 15px; background: #e2e8f0; color: #0f172a; line-height: 1.55; }
+
+  .page-container {
+    max-width: 1180px; margin: 0 auto; background: var(--card);
+    padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .doc-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; padding: 14px 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .doc-header h1 { margin: 0; font-size: 1.18rem; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .team-selector {
+    background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 0.9rem;
+  }
+  .team-selector select {
+    padding: 4px 8px; border-radius: 4px; border: none; font-weight: bold; color: #1e3a8a; cursor: pointer;
+  }
+  .hdr-btn {
+    background: #facc15; color: #000; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+  }
+  .hdr-btn.viva-btn { background: #ffffff; color: #1e3a8a; }
+
+  .section-title {
+    background: #eff6ff; border-left: 5px solid var(--primary);
+    padding: 8px 14px; margin: 22px 0 12px 0; font-size: 1.08rem;
+    font-weight: bold; color: var(--primary); border-radius: 0 6px 6px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Proper HTML Fraction CSS */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-size: 0.95em;
+  }
+  .frac .num {
+    border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px 6px; text-align: center;
+  }
+  .frac .den {
+    padding: 2px 6px 0 6px; text-align: center;
+  }
+
+  /* Concept / Why Explanation Box */
+  .concept-box {
+    background: #f0f9ff; border: 1.5px solid #38bdf8; border-left: 6px solid #0284c7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .concept-box .tag {
+    display: inline-block; background: #0284c7; color: white; font-size: 0.76rem;
+    font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .concept-box.warn {
+    background: #fef2f2; border-color: #f87171; border-left-color: #dc2626; color: #7f1d1d;
+  }
+  .concept-box.warn .tag { background: #dc2626; }
+  .concept-box.success {
+    background: #f0fdf4; border-color: #4ade80; border-left-color: #16a34a; color: #14532d;
+  }
+  .concept-box.success .tag { background: #16a34a; }
+
+  /* Formula Section */
+  .formula-grid {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;
+  }
+  @media (max-width: 768px) { .formula-grid { grid-template-columns: 1fr; } }
+  .formula-box {
+    background: #fefce8; border: 2px solid #eab308; border-radius: 8px;
+    padding: 16px; text-align: center; font-size: 1.08rem; font-weight: bold;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-bottom: 10px; }
+  th, td { border: 1px solid #94a3b8; padding: 6px 8px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  tr.unit-row th {
+    background: #e2e8f0; color: #334155; font-size: 0.84rem; padding: 4px 6px; font-weight: 700;
+  }
+  .val-cell { font-weight: bold; color: var(--primary); }
+  .partial-row { background-color: #fef9c3; }
+
+  /* Lab Workspace */
+  .lab-workspace {
+    display: grid; grid-template-columns: 275px 1fr; gap: 15px;
+    background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px solid #94a3b8;
+  }
+  @media (max-width: 900px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+  .apparatus-tray {
+    background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tray-title { font-weight: bold; font-size: 0.96rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .app-row { display: flex; gap: 5px; align-items: stretch; }
+  .app-item {
+    flex: 1; padding: 9px 10px; border: 2px solid #0284c7; background: #e0f2fe; border-radius: 6px;
+    cursor: pointer; font-weight: 600; font-size: 0.83rem; text-align: left;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center; color: #0f172a;
+  }
+  .app-item:hover { background: #bae6fd; }
+  .app-item.connected { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .plus-icon { font-size: 1.05rem; font-weight: 800; color: #0284c7; line-height: 1; }
+  .remove-btn {
+    display: none; align-items: center; justify-content: center;
+    background: #fee2e2; border: 1.5px solid #dc2626; color: #dc2626;
+    border-radius: 6px; padding: 0 9px; cursor: pointer; font-weight: bold; font-size: 0.85rem;
+  }
+  .remove-btn:hover { background: #fecaca; }
+
+  .tray-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .auto-connect-btn {
+    flex: 1; padding: 9px 8px; background: #475569; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .auto-connect-btn:hover { background: #334155; }
+  .disconnect-all-btn {
+    padding: 9px 12px; background: #dc2626; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .disconnect-all-btn:hover { background: #b91c1c; }
+
+  .circuit-stage {
+    background: #fffbeb; border: 2px solid #d97706; border-radius: 8px; padding: 14px;
+  }
+  .status-banner {
+    background: #fef08a; padding: 8px 12px; border-radius: 6px; font-weight: bold;
+    color: #854d0e; margin-bottom: 10px; font-size: 0.88rem; text-align: center;
+  }
+  .status-banner.ready { background: #dcfce7; color: #166534; }
+
+  .stage-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: stretch; margin-bottom: 10px;
+  }
+  @media (max-width: 768px) { .stage-grid { grid-template-columns: 1fr; } }
+
+  .circuit-diagram-box {
+    background: #fdf2f8; border: 2px solid #cbd5e1; border-radius: 10px; padding: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .circuit-diagram-box svg {
+    width: 100%; height: auto; max-height: 280px;
+  }
+
+  /* Galvanometer & Jockey Panel */
+  .galvo-panel {
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: #ffffff; border: 2px solid #0284c7; border-radius: 10px; padding: 12px;
+  }
+  .galvo-meter-box {
+    background: #f8fafc; border: 2px solid #1e3a8a; border-radius: 8px; padding: 10px; text-align: center;
+  }
+  .galvo-scale {
+    position: relative; height: 64px; background: #fefce8; border: 1.5px solid #94a3b8;
+    border-radius: 6px; margin: 8px 0; overflow: hidden;
+  }
+  .galvo-zero-line {
+    position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #16a34a; transform: translateX(-50%);
+  }
+  .galvo-needle {
+    position: absolute; bottom: 4px; left: 50%; width: 3px; height: 52px;
+    background: #dc2626; transform-origin: bottom center; transform: rotate(0deg);
+    transition: transform 0.2s ease-out;
+  }
+  .null-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: bold;
+    background: #e2e8f0; color: #334155;
+  }
+  .null-badge.balanced { background: #dcfce7; color: #15803d; border: 1px solid #16a34a; }
+
+  .cell-btn {
+    flex: 1; padding: 7px 8px; border-radius: 6px; border: 2px solid #0284c7;
+    background: #f0f9ff; color: #0369a1; font-weight: bold; cursor: pointer; font-size: 0.82rem;
+  }
+  .cell-btn.active-cell {
+    background: #1e3a8a; color: #ffffff; border-color: #1e3a8a;
+  }
+
+  /* Controls Bar */
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+    background: white; padding: 10px 14px; border-radius: 8px; margin-top: 8px; border: 1px solid #cbd5e1;
+  }
+  .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; font-size: 0.84rem; transition: 0.2s; }
+  .btn-key-off { background: var(--danger); }
+  .btn-key-on { background: var(--accent); }
+  .btn-cell-toggle { background: var(--purple); }
+  .btn-cell-toggle.cell2 { background: #0369a1; }
+  .btn-record-1 { background: #0284c7; }
+  .btn-record-2 { background: #16a34a; }
+  .btn-del { background: #dc2626; padding: 5px 11px; font-size: 0.8rem; }
+
+  /* Calculations Grid */
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  @media (max-width: 768px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; font-size: 0.92rem;
+  }
+  .calc-card h4 { margin: 0 0 10px 0; color: var(--primary); border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .given-vals {
+    font-size: 0.88rem; color: #334155; font-weight: 600; margin-bottom: 8px;
+    background: #e2e8f0; padding: 5px 10px; border-radius: 5px; display: inline-block;
+  }
+  .math-line { margin: 8px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+
+  /* Procedure Box */
+  .procedure-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem;
+  }
+  .procedure-card ul { margin: 0; padding-left: 20px; }
+  .procedure-card li { margin-bottom: 8px; }
+  .boxed-formula {
+    display: inline-block; border: 2px solid #1e3a8a; background: #eff6ff;
+    padding: 8px 18px; border-radius: 6px; font-weight: bold; font-size: 1.12rem;
+    color: #1e3a8a; margin-top: 6px;
+  }
+
+  .final-result {
+    background: #ecfdf5; border: 2px solid #16a34a; border-radius: 8px;
+    padding: 15px 20px; margin-top: 15px; font-size: 1.05rem;
+  }
+
+  /* Viva Modal */
+  .modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-box {
+    background: white; padding: 22px; border-radius: 10px; max-width: 550px; width: 92%; max-height: 90vh; overflow-y: auto;
+  }
+  .viva-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 6px 0;
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+  }
+  .viva-opt:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  @media print {
+    .apparatus-tray, .controls-bar, .header-actions, .concept-box, .btn-del, #jockeyControlBox { display: none !important; }
+    .lab-workspace { grid-template-columns: 1fr; }
+    body { background: white; padding: 0; }
+    .page-container { box-shadow: none; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="doc-header">
+    <div>
+      <h1>12 PHYSICS PRACTICAL — 2. POTENTIOMETER: EMF COMPARISON (மின்னழுத்தமானி — மின்னியக்கு விசைகளை ஒப்பிடுதல்)</h1>
+    </div>
+    <div class="header-actions">
+      <div class="team-selector">
+        <label for="teamSelect">Team No:</label>
+        <select id="teamSelect" onchange="changeTeam(this.value)"></select>
+      </div>
+      <button class="hdr-btn viva-btn" onclick="openViva()">❓ Viva கேள்விகள்</button>
+      <button class="hdr-btn" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- 1. Formula -->
+  <div class="section-title">1. வாய்பாடு (Formula)</div>
+  <div class="concept-box">
+    <span class="tag">💡 தத்துவ விளக்கம் (Concept)</span><br>
+    சீரான குறுக்குவெட்டுப் பரப்பும் சீரான மின்னோட்டமும் கொண்ட மின்னழுத்தமானிக் கம்பியில், சமன்செய் நீளம் <strong>&ell;</strong> ஆனது மின்னியக்கு விசை <strong>&epsilon;</strong>-க்கு நேர்தகவில் இருக்கும் (<strong>&epsilon; &prop; &ell;</strong>).
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      இரு மின்கலன்களின் மின்னியக்கு விசைகளின் தகவு<br><br>
+      <span style="font-size:1.35rem; color:#1e3a8a;">
+        <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = 
+        <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span> &nbsp;<span style="font-size:1.05rem;">அலகு இல்லை</span>
+      </span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>குறியீடு</th><th>விளக்கம்</th><th>அலகு</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>&epsilon;<sub>1</sub></strong></td><td>லெக்லாஞ்சி மின்கலத்தின் மின்னியக்கு விசை</td><td>V</td></tr>
+        <tr><td><strong>&epsilon;<sub>2</sub></strong></td><td>டேனியல் மின்கலத்தின் மின்னியக்கு விசை</td><td>V</td></tr>
+        <tr><td><strong>&ell;<sub>1</sub></strong></td><td>லெக்லாஞ்சி மின்கலத்திற்கான சமன்செய் நீளம்</td><td>cm</td></tr>
+        <tr><td><strong>&ell;<sub>2</sub></strong></td><td>டேனியல் மின்கலத்திற்கான சமன்செய் நீளம்</td><td>cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. Circuit Connection & Experiment -->
+  <div class="section-title">2. மின்சுற்று இணைப்பு & சோதனை (Circuit Connection & Experiment)</div>
+  <div id="stepExplanation" class="concept-box">
+    <span class="tag">📘 படி 1: மின்சுற்று இணைப்பு</span><br>
+    <span id="whyText">இடதுபுறம் உள்ள 7 கருவிகளையும் கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ இணைக்கவும்.</span>
+  </div>
+
+  <div class="lab-workspace">
+    <!-- Left Apparatus Tray -->
+    <div class="apparatus-tray">
+      <div class="tray-title">🧰 கருவிகள் (Apparatus)</div>
+      <div id="trayHelperText" style="font-size:0.78rem; color:#475569;">கிளிக் செய்து இணைக்கவும் (அல்லது ❌ அழுத்தி நீக்கவும்):</div>
+
+      <div class="app-row">
+        <button class="app-item" id="item-Bt" onclick="connectItem('Bt')"><span>1. மின்கலத்தொகுப்பு (Bt)</span><span class="plus-icon" id="chk-Bt">+</span></button>
+        <button class="remove-btn" id="rem-Bt" onclick="disconnectItem('Bt')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-K" onclick="connectItem('K')"><span>2. சாவி (K)</span><span class="plus-icon" id="chk-K">+</span></button>
+        <button class="remove-btn" id="rem-K" onclick="disconnectItem('K')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Rh" onclick="connectItem('Rh')"><span>3. மின்தடை மாற்றி (Rh)</span><span class="plus-icon" id="chk-Rh">+</span></button>
+        <button class="remove-btn" id="rem-Rh" onclick="disconnectItem('Rh')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Cells" onclick="connectItem('Cells')"><span>4. லெக்லாஞ்சி & டேனியல் (&epsilon;₁, &epsilon;₂)</span><span class="plus-icon" id="chk-Cells">+</span></button>
+        <button class="remove-btn" id="rem-Cells" onclick="disconnectItem('Cells')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-DPDT" onclick="connectItem('DPDT')"><span>5. DPDT சாவி (M, N)</span><span class="plus-icon" id="chk-DPDT">+</span></button>
+        <button class="remove-btn" id="rem-DPDT" onclick="disconnectItem('DPDT')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-GHR" onclick="connectItem('GHR')"><span>6. கால்வனாமீட்டர் & HR (G+HR)</span><span class="plus-icon" id="chk-GHR">+</span></button>
+        <button class="remove-btn" id="rem-GHR" onclick="disconnectItem('GHR')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-J" onclick="connectItem('J')"><span>7. தொடுசாவி (J)</span><span class="plus-icon" id="chk-J">+</span></button>
+        <button class="remove-btn" id="rem-J" onclick="disconnectItem('J')">❌</button>
+      </div>
+
+      <div class="tray-actions">
+        <button class="auto-connect-btn" onclick="connectAll()">⚡ அனைத்தையும் இணை</button>
+        <button class="disconnect-all-btn" onclick="disconnectAll()">🔄 நீக்கு</button>
+      </div>
+    </div>
+
+    <!-- Right Stage -->
+    <div class="circuit-stage">
+      <div id="statusBanner" class="status-banner">
+        ⚠️ மின்சுற்று முழுமையடையவில்லை (0/7 இணைக்கப்பட்டுள்ளது). அனைத்து கருவிகளையும் இணைக்கவும்!
+      </div>
+
+      <div class="stage-grid">
+        <!-- Interactive Potentiometer Circuit Diagram -->
+        <div class="circuit-diagram-box">
+          <div style="font-weight:bold; font-size:0.86rem; color:#1e3a8a; margin-bottom:4px;">மின்சுற்றுப் படம் (Potentiometer Circuit Diagram)</div>
+          <svg viewBox="0 0 560 290">
+            <!-- Primary Circuit Wire: C -> Bt -> K -> Rh -> D -->
+            <line x1="40" y1="95" x2="40" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="40" y1="42" x2="120" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="185" y1="42" x2="235" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+            <line x1="295" y1="42" x2="365" y2="42" stroke="#1e293b" stroke-width="2.5"/>
+            <polyline points="445,42 515,42 515,95" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+
+            <!-- Potentiometer Main Wire CD (0 to 1000 cm represented) -->
+            <line x1="40" y1="95" x2="515" y2="95" stroke="#b45309" stroke-width="4.5"/>
+            <circle cx="40" cy="95" r="4.5" fill="#0f172a"/>
+            <circle cx="515" cy="95" r="4.5" fill="#0f172a"/>
+            <text x="28" y="99" font-size="14" font-weight="bold" fill="#0f172a">C</text>
+            <text x="524" y="99" font-size="14" font-weight="bold" fill="#0f172a">D</text>
+
+            <!-- Secondary Circuit Wires -->
+            <polyline points="40,95 40,175 105,175" fill="none" stroke="#1e293b" stroke-width="2.2"/>
+            <!-- Cell 1 (Leclanche epsilon1) top -->
+            <polyline points="125,142 125,122 255,122 255,142" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- Cell 2 (Daniell epsilon2) bottom -->
+            <polyline points="125,208 125,228 255,228 255,208" fill="none" stroke="#1e293b" stroke-width="2"/>
+            <!-- N to G -> HR -> J -->
+            <line x1="275" y1="175" x2="325" y2="175" stroke="#1e293b" stroke-width="2.2"/>
+            <line x1="375" y1="175" x2="415" y2="175" stroke="#1e293b" stroke-width="2.2"/>
+            <path id="jockeyWireSvg" d="M 465,175 Q 485,145 340,95" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="4,2"/>
+
+            <!-- 1. Battery Bt -->
+            <g id="slot-Bt" onclick="connectItem('Bt')" style="cursor:pointer;">
+              <rect x="120" y="20" width="65" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-Bt"/>
+              <text x="152" y="46" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-Bt">மின்கலம்</text>
+              <g id="sym-Bt" style="display:none;">
+                <text x="152" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">Bt</text>
+                <line x1="142" y1="27" x2="142" y2="57" stroke="#0f172a" stroke-width="3.2"/>
+                <line x1="154" y1="33" x2="154" y2="51" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="165" y1="27" x2="165" y2="57" stroke="#0f172a" stroke-width="3.2"/>
+              </g>
+            </g>
+
+            <!-- 2. Key K -->
+            <g id="slot-K" onclick="connectItem('K')" style="cursor:pointer;">
+              <rect x="235" y="20" width="60" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-K"/>
+              <text x="265" y="46" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-K">சாவி (K)</text>
+              <g id="sym-K" style="display:none;">
+                <text x="265" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">K</text>
+                <path d="M253,29 Q246,42 253,55" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M277,29 Q284,42 277,55" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+                <circle cx="265" cy="42" r="4.5" fill="#dc2626" id="keyDotSvg"/>
+              </g>
+            </g>
+
+            <!-- 3. Rheostat Rh -->
+            <g id="slot-Rh" onclick="connectItem('Rh')" style="cursor:pointer;">
+              <rect x="365" y="20" width="80" height="44" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-Rh"/>
+              <text x="405" y="46" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-Rh">Rh</text>
+              <g id="sym-Rh" style="display:none;">
+                <text x="405" y="16" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">Rh</text>
+                <polyline points="370,42 378,34 386,50 394,34 402,50 410,34 418,50 426,34 434,50 440,42" fill="none" stroke="#0f172a" stroke-width="2"/>
+                <line x1="405" y1="22" x2="405" y2="34" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="401,30 409,30 405,36" fill="#0f172a"/>
+              </g>
+            </g>
+
+            <!-- 4. Cells epsilon1 & epsilon2 -->
+            <g id="slot-Cells" onclick="connectItem('Cells')" style="cursor:pointer;">
+              <rect x="150" y="108" width="82" height="132" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-Cells"/>
+              <text x="191" y="178" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-Cells">&epsilon;₁, &epsilon;₂</text>
+              <g id="sym-Cells" style="display:none;">
+                <text x="190" y="114" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">&epsilon;₁</text>
+                <line x1="184" y1="117" x2="184" y2="128" stroke="#0f172a" stroke-width="3"/>
+                <line x1="195" y1="119" x2="195" y2="126" stroke="#0f172a" stroke-width="2"/>
+
+                <text x="190" y="246" font-size="13" font-weight="bold" text-anchor="middle" fill="#0369a1">&epsilon;₂</text>
+                <line x1="184" y1="223" x2="184" y2="234" stroke="#0f172a" stroke-width="3"/>
+                <line x1="195" y1="225" x2="195" y2="232" stroke="#0f172a" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- 5. DPDT Switch -->
+            <g id="slot-DPDT" onclick="connectItem('DPDT')" style="cursor:pointer;">
+              <rect x="100" y="142" width="180" height="66" rx="8" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-DPDT"/>
+              <text x="190" y="179" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-DPDT">DPDT சாவி (M, N)</text>
+              <g id="sym-DPDT" style="display:none;">
+                <circle cx="125" cy="142" r="4" fill="#0f172a"/><text x="112" y="146" font-size="11" font-weight="bold">M₁</text>
+                <circle cx="125" cy="175" r="4" fill="#0f172a"/><text x="110" y="179" font-size="11" font-weight="bold">M</text>
+                <circle cx="125" cy="208" r="4" fill="#0f172a"/><text x="112" y="212" font-size="11" font-weight="bold">M₂</text>
+
+                <circle cx="255" cy="142" r="4" fill="#0f172a"/><text x="263" y="146" font-size="11" font-weight="bold">N₁</text>
+                <circle cx="255" cy="175" r="4" fill="#0f172a"/><text x="263" y="179" font-size="11" font-weight="bold">N</text>
+                <circle cx="255" cy="208" r="4" fill="#0f172a"/><text x="263" y="212" font-size="11" font-weight="bold">N₂</text>
+
+                <!-- Active DPDT link (Cell 1 vs Cell 2) -->
+                <line id="dpdtLinkM" x1="125" y1="175" x2="125" y2="142" stroke="#16a34a" stroke-width="3"/>
+                <line id="dpdtLinkN" x1="255" y1="175" x2="255" y2="142" stroke="#16a34a" stroke-width="3"/>
+              </g>
+            </g>
+
+            <!-- 6. Galvanometer G + HR -->
+            <g id="slot-GHR" onclick="connectItem('GHR')" style="cursor:pointer;">
+              <rect x="320" y="152" width="100" height="46" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-GHR"/>
+              <text x="370" y="179" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-GHR">G + HR</text>
+              <g id="sym-GHR" style="display:none;">
+                <circle cx="348" cy="175" r="15" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+                <text x="348" y="180" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">G</text>
+                <rect x="374" y="163" width="38" height="24" rx="4" fill="#fca5a5" stroke="#b91c1c" stroke-width="2"/>
+                <text x="393" y="179" font-size="11" font-weight="bold" text-anchor="middle" fill="#0f172a">HR</text>
+              </g>
+            </g>
+
+            <!-- 7. Jockey J -->
+            <g id="slot-J" onclick="connectItem('J')" style="cursor:pointer;">
+              <rect x="430" y="155" width="60" height="40" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4" id="box-J"/>
+              <text x="460" y="179" font-size="11" text-anchor="middle" fill="#64748b" id="lbl-J">தொடுசாவி (J)</text>
+              <g id="sym-J" style="display:none;">
+                <polygon points="460,162 452,182 468,182" fill="#0284c7" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="460" y="196" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">J</text>
+              </g>
+            </g>
+
+            <!-- Jockey contact marker on wire CD -->
+            <circle id="jockeyPointSvg" cx="340" cy="95" r="5.5" fill="#dc2626"/>
+            <text id="jockeyLabelSvg" x="340" y="84" font-size="12" font-weight="bold" text-anchor="middle" fill="#dc2626">J</text>
+          </svg>
+        </div>
+
+        <!-- Galvanometer & Cell Selection Panel -->
+        <div class="galvo-panel">
+          <div>
+            <div style="font-weight:bold; font-size:0.86rem; color:#1e3a8a; margin-bottom:6px; text-align:center;">
+              கால்வனாமீட்டர் (G) & சமன்செய் நிலை
+            </div>
+
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <button id="btnCell1" class="cell-btn active-cell" onclick="selectCell(1)">மின்கலம் 1: லெக்லாஞ்சி (&epsilon;₁)</button>
+              <button id="btnCell2" class="cell-btn" onclick="selectCell(2)">மின்கலம் 2: டேனியல் (&epsilon;₂)</button>
+            </div>
+
+            <div class="galvo-meter-box">
+              <div style="font-size:0.8rem; color:#475569;">கால்வனாமீட்டர் விலக்கம்</div>
+              <div class="galvo-scale">
+                <div class="galvo-zero-line"></div>
+                <div class="galvo-needle" id="galvoNeedle"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#64748b; padding:0 8px;">
+                <span>&minus;30</span><span>0 (சமன்)</span><span>+30</span>
+              </div>
+              <div style="margin-top:6px;">
+                <span id="nullStatusBadge" class="null-badge">சமன்செய் புள்ளியைத் தேடுக...</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:8px; font-weight:bold; font-size:0.86rem; color:#334155; text-align:center; background:#f1f5f9; padding:8px; border-radius:6px;">
+            தற்போதைய மின்கலம்: <span id="activeCellText" style="color:#7c3aed;">லெக்லாஞ்சி (&epsilon;₁)</span><br>
+            தொடுசாவி நிலை (AJ) = <span id="liveLengthCm" style="color:#dc2626;">500</span> cm &nbsp;|&nbsp;
+            G விலக்கம் = <span id="liveDeflection" style="color:#0284c7;">0</span> div
+          </div>
+        </div>
+      </div>
+
+      <!-- Jockey & Rheostat Controls -->
+      <div id="jockeyControlBox" style="background:white; padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
+          <div>
+            <strong>முதன்மைச் சுற்று மின்னோட்டம் (Rh நிலை):</strong>
+            <select id="rhLevelSelect" style="padding:4px 8px; font-weight:bold; border-radius:4px; border:1px solid #0284c7;" onchange="onRhChange()">
+              <option value="1" selected>நிலை 1 (உயர் Rh)</option>
+              <option value="2">நிலை 2</option>
+              <option value="3">நிலை 3</option>
+              <option value="4">நிலை 4</option>
+              <option value="5">நிலை 5</option>
+              <option value="6">நிலை 6 (குறை Rh)</option>
+            </select>
+          </div>
+          <div>
+            <strong>தொடுசாவி நீளம் (&ell;):</strong> <span id="jockeyValDisplay" style="color:#2563eb; font-weight:bold; font-size:1.05rem;">500</span> cm
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+          <span style="font-size:0.8rem; font-weight:bold;">J (cm):</span>
+          <input type="range" id="jockeySlider" min="100" max="950" step="1" value="500" style="flex:1;" oninput="updateJockey(this.value)">
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+          <button class="cell-btn" style="flex:0 0 auto; padding:5px 10px; font-size:0.8rem;" onclick="jumpToNullPoint()">🎯 சமன்செய் புள்ளிக்கு நகர்த்து (Null Point)</button>
+          <span id="targetHintText" style="font-size:0.8rem; color:#475569; font-weight:600;"></span>
+        </div>
+      </div>
+
+      <!-- Controls Bar -->
+      <div class="controls-bar" style="margin-top:0;">
+        <button id="keyBtn" class="btn btn-key-off" onclick="toggleKey()">சாவி (K): OFF</button>
+        <button id="switchCellBtn" class="btn btn-cell-toggle" onclick="toggleCell()">🔁 மின்கலம் மாற்று: &epsilon;₁ (லெக்லாஞ்சி)</button>
+        <button id="recordBtn" class="btn btn-record-1" onclick="recordLengthStep()">📥 &ell;₁ (லெக்லாஞ்சி) பதிவூ செய்</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Observation Table -->
+  <div class="section-title">
+    <span>3. அளவீட்டு அட்டவணை (<span id="recCountBadge">0/6</span> அளவீடுகள்)</span>
+    <button class="btn btn-del" onclick="clearPotTable()">🗑️ அழி</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2">வ.எண்</th>
+        <th>லெக்லாஞ்சி மின்கலனின்<br>சமன்செய் நீளம் &ell;<sub>1</sub></th>
+        <th>டேனியல் மின்கலனின்<br>சமன்செய் நீளம் &ell;<sub>2</sub></th>
+        <th>மின்னியக்கு விசைகளின் தகவு<br><span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span></th>
+      </tr>
+      <tr class="unit-row">
+        <th>cm</th>
+        <th>cm</th>
+        <th>அலகு இல்லை</th>
+      </tr>
+    </thead>
+    <tbody id="potTableBody">
+      <!-- 6 rows -->
+    </tbody>
+  </table>
+
+  <!-- 4. Calculations -->
+  <div class="section-title">4. கணக்கீடுகள் (Calculations)</div>
+  <div class="calc-grid" id="individualCalcGrid"></div>
+
+  <div class="calc-grid" style="margin-top:15px;">
+    <div class="calc-card" style="background:#fefce8; border-color:#eab308;">
+      <h4>(i) சராசரி மின்னியக்கு விசைகளின் தகவு (<span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span>):</h4>
+      <div id="meanRatioCalc" class="math-line">அளவீடுகளைப் பதிவு செய்தவுடன் சராசரி மதிப்பு இங்கே கணக்கிடப்படும்.</div>
+    </div>
+    <div class="calc-card" style="background:#eff6ff; border-color:#93c5fd;">
+      <h4>(ii) குறிப்பு:</h4>
+      <div class="math-line">
+        &ell;<sub>1</sub> மற்றும் &ell;<sub>2</sub> ஆகிய இரண்டும் ஒரே அலகில் (cm) உள்ளதால், <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span> தகவுக்கு அலகு இல்லை.
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Procedure -->
+  <div class="section-title">5. செய்முறை (Procedure)</div>
+  <div class="procedure-card">
+    <ul>
+      <li>மின்சுற்றுப் படத்தில் காட்டியவாறு மின்கலத்தொகுப்பு (Bt), சாவி (K) மற்றும் மின்தடை மாற்றி (Rh) ஆகியவற்றை உள்ளடக்கிய முதன்மைச் சுற்றை மின்னழுத்தமானிக் கம்பியின் முனைகளுடன் இணைக்கவும்.</li>
+      <li>DPDT சாவியின் M<sub>1</sub> &amp; M<sub>2</sub> முனைகளுடன் லெக்லாஞ்சி (&epsilon;<sub>1</sub>) மற்றும் டேனியல் (&epsilon;<sub>2</sub>) மின்கலன்களின் நேர்மின் முனைகளையும், N<sub>1</sub> &amp; N<sub>2</sub> முனைகளுடன் எதிர்மின் முனைகளையும் இணைக்கவும்.</li>
+      <li>பொது முனைகள் M மற்றும் N வழியாக உயர் மின்தடைப் பெட்டி (HR) மற்றும் கால்வனாமீட்டர் (G) இணைக்கப்பட்ட தொடுசாவியை (J) இணைக்கவும்.</li>
+      <li>DPDT சாவியைக் கொண்டு முதலில் லெக்லாஞ்சி மின்கலனை (&epsilon;<sub>1</sub>) இணைத்து, தொடுசாவியைக் கம்பியில் நகர்த்தி கால்வனாமீட்டரில் சுழி விலகல் வரும் சமன்செய் நீளம் <strong>&ell;<sub>1</sub></strong>-ஐக் குறிக்கவும்.</li>
+      <li>அடுத்து DPDT சாவியை மாற்றி டேனியல் மின்கலனை (&epsilon;<sub>2</sub>) இணைத்து, சமன்செய் நீளம் <strong>&ell;<sub>2</sub></strong>-ஐக் குறிக்கவும்.</li>
+      <li>மின்தடை மாற்றியை (Rh) மாற்றி வெவ்வேறு சமன்செய் நீளங்களை (6 அளவீடுகள்) பதிவு செய்து,
+        <div class="boxed-formula">
+          <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span> &nbsp;அலகு இல்லை
+        </div>
+        வாய்பாடு மூலம் தகவைக் கணக்கிடவும்.
+      </li>
+    </ul>
+  </div>
+
+  <!-- 6. Result -->
+  <div class="section-title">6. முடிவு (Result)</div>
+  <div class="final-result">
+    லெக்லாஞ்சி மற்றும் டேனியல் மின்கலன்களின் மின்னியக்கு விசைகளின் தகவு 
+    <strong><span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = <span id="resRatio">____ அலகு இல்லை</span></strong>
+  </div>
+</div>
+
+<!-- Viva Modal -->
+<div id="vivaModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">❓ வாய்வழி கேள்விகள் (மின்னழுத்தமானி)</h3>
+
+    <p><strong>1. மின்னழுத்தமானி எந்தத் தத்துவத்தின் அடிப்படையில் செயல்படுகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! சீரான மின்னோட்டம் பாயும் கம்பியின் ஒரு பகுதியின் மின்னழுத்த வேறுபாடு அதன் நீளத்திற்கு நேர்தகவில் இருக்கும்.')">மின்னழுத்த வேறுபாடு &prop; நீளம் (V &prop; &ell;)</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">ஓம் விதி</button>
+
+    <p style="margin-top:12px;"><strong>2. வோல்ட்மீட்டரை விட மின்னழுத்தமானி ஏன் சிறந்தது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! சுழி விலகல் நிலையில் மின்னோட்டம் எதுவும் எடுக்கப்படுவதில்லை.')">சுழி விலகல் நிலையில் மின்னோட்டம் இழுக்காது</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">அதிக மின்தடை கொண்டது</button>
+
+    <p style="margin-top:12px;"><strong>3. லெக்லாஞ்சி மற்றும் டேனியல் மின்கலன்களில் எதன் மின்னியக்கு விசை அதிகம்?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! லெக்லாஞ்சி மின்கலம் (~1.46 V), டேனியல் மின்கலம் (~1.08 V). எனவே ε₁ / ε₂ > 1.')">லெக்லாஞ்சி மின்கலம் (&epsilon;₁)</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">டேனியல் மின்கலம் (&epsilon;₂)</button>
+
+    <div id="vivaFeedback" style="margin-top:12px; font-weight:bold; padding:8px; border-radius:6px;"></div>
+    <br>
+    <button class="btn" style="background:#334155;" onclick="closeViva()">மூடு</button>
+  </div>
+</div>
+
+<script>
+  let currentTeam = 1;
+  const APPARATUS_LIST = ['Bt', 'K', 'Rh', 'Cells', 'DPDT', 'GHR', 'J'];
+  let connected = { Bt: false, K: false, Rh: false, Cells: false, DPDT: false, GHR: false, J: false };
+
+  let isKeyOn = false;
+  let activeCell = 1; // 1 = Leclanche (l1), 2 = Daniell (l2)
+  let currentJockeyCm = 500;
+  let potReadingsData = [];
+  let tempRow = null;
+
+  const teamSelect = document.getElementById('teamSelect');
+  for (let t = 1; t <= 30; t++) {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = `Team ${t}`;
+    teamSelect.appendChild(opt);
+  }
+
+  function changeTeam(t) {
+    currentTeam = parseInt(t);
+    clearPotTable();
+    updateSimulation();
+    setExplanation('', `👥 Team ${currentTeam} தேர்ந்தெடுக்கப்பட்டது`, `Team ${currentTeam}-க்கான அமைப்பு தயாராக உள்ளது. சாவியை ON செய்து சோதனையைத் தொடங்குக.`);
+  }
+
+  function setExplanation(type, tag, msg) {
+    const box = document.getElementById('stepExplanation');
+    box.className = 'concept-box' + (type ? ' ' + type : '');
+    box.innerHTML = `<span class="tag">${tag}</span><br>${msg}`;
+  }
+
+  function isAllConnected() {
+    return APPARATUS_LIST.every(k => connected[k]);
+  }
+
+  function refreshApparatusUI() {
+    const banner = document.getElementById('statusBanner');
+    const helper = document.getElementById('trayHelperText');
+    let connectedCount = 0;
+
+    APPARATUS_LIST.forEach(item => {
+      const btn = document.getElementById('item-' + item);
+      const chk = document.getElementById('chk-' + item);
+      const rem = document.getElementById('rem-' + item);
+      const box = document.getElementById('box-' + item);
+      const lbl = document.getElementById('lbl-' + item);
+      const sym = document.getElementById('sym-' + item);
+
+      if (connected[item]) {
+        connectedCount++;
+        btn.classList.add('connected');
+        chk.innerText = '✅';
+        chk.className = '';
+        rem.style.display = 'inline-flex';
+        if (box) box.style.display = 'none';
+        if (lbl) lbl.style.display = 'none';
+        if (sym) sym.style.display = 'block';
+      } else {
+        btn.classList.remove('connected');
+        chk.innerText = '+';
+        chk.className = 'plus-icon';
+        rem.style.display = 'none';
+        if (box) box.style.display = 'block';
+        if (lbl) lbl.style.display = 'block';
+        if (sym) sym.style.display = 'none';
+      }
+    });
+
+    if (connectedCount === APPARATUS_LIST.length) {
+      helper.innerText = 'அனைத்து கருவிகளும் இணைக்கப்பட்டுள்ளன:';
+      banner.className = 'status-banner ready';
+      banner.innerText = '✅ மின்சுற்று இணைக்கப்பட்டுள்ளது! சாவியை ON செய்து சமன்செய் நீளங்களைப் பதிவு செய்க.';
+    } else {
+      helper.innerText = 'கிளிக் செய்து இணைக்கவும் (அல்லது ❌ அழுத்தி நீக்கவும்):';
+      banner.className = 'status-banner';
+      banner.innerText = `⚠️ மின்சுற்று முழுமையடையவில்லை (${connectedCount}/7 இணைக்கப்பட்டுள்ளது). அனைத்து கருவிகளையும் இணைக்கவும்!`;
+    }
+  }
+
+  function connectItem(item) {
+    if (!connected[item]) {
+      connected[item] = true;
+      refreshApparatusUI();
+      if (isAllConnected()) {
+        setExplanation('success', '✅ மின்சுற்று இணைப்பு முடிந்தது', 'அனைத்து 7 கருவிகளும் இணைக்கப்பட்டுவிட்டன. இப்போது <strong>சாவி (K)</strong>-ஐ ON செய்யவும்.');
+      } else {
+        setExplanation('', '🔌 கருவி இணைக்கப்பட்டது', 'மீதமுள்ள கருவிகளையும் இணைக்கவும் அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தவும்.');
+      }
+    }
+  }
+
+  function disconnectItem(item) {
+    if (connected[item]) {
+      connected[item] = false;
+      if (isKeyOn) {
+        isKeyOn = false;
+        const btn = document.getElementById('keyBtn');
+        const dot = document.getElementById('keyDotSvg');
+        btn.innerText = 'சாவி (K): OFF';
+        btn.className = 'btn btn-key-off';
+        if (dot) dot.setAttribute('fill', '#dc2626');
+      }
+      refreshApparatusUI();
+      updateSimulation();
+      setExplanation('warn', '⚠️ கருவி துண்டிக்கப்பட்டது', 'மின்சுற்று துண்டிக்கப்பட்டுள்ளதால் சாவி OFF செய்யப்பட்டது. கருவியை மீண்டும் இணைக்கவும்.');
+    }
+  }
+
+  function connectAll() {
+    APPARATUS_LIST.forEach(item => { connected[item] = true; });
+    refreshApparatusUI();
+    setExplanation('success', '⚡ அனைத்து கருவிகளும் இணைக்கப்பட்டன', 'மின்சுற்று தயாராக உள்ளது. <strong>சாவி (K)</strong>-ஐ ON செய்து சோதனையைத் தொடங்குக.');
+  }
+
+  function disconnectAll() {
+    APPARATUS_LIST.forEach(item => { connected[item] = false; });
+    if (isKeyOn) {
+      isKeyOn = false;
+      const btn = document.getElementById('keyBtn');
+      const dot = document.getElementById('keyDotSvg');
+      btn.innerText = 'சாவி (K): OFF';
+      btn.className = 'btn btn-key-off';
+      if (dot) dot.setAttribute('fill', '#dc2626');
+    }
+    refreshApparatusUI();
+    updateSimulation();
+    setExplanation('warn', '🔄 அனைத்து கருவிகளும் நீக்கப்பட்டன', 'இடதுபுறம் உள்ள கருவிகளை ஒவ்வொன்றாக கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ இணைக்கவும்.');
+  }
+
+  function toggleKey() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் அனைத்து 7 கருவிகளையும் இணைத்த பிறகு சாவியை (K) ON செய்யவும்!');
+      return;
+    }
+    isKeyOn = !isKeyOn;
+    const btn = document.getElementById('keyBtn');
+    const dot = document.getElementById('keyDotSvg');
+    if (isKeyOn) {
+      btn.innerText = 'சாவி (K): ON';
+      btn.className = 'btn btn-key-on';
+      if (dot) dot.setAttribute('fill', '#16a34a');
+      setExplanation('success', '✅ சாவி ON செய்யப்பட்டது', 'தொடுசாவியை (J) நகர்த்தி கால்வனாமீட்டரில் சுழி விலகல் (0) வரும் நீளத்தில் <strong>&ell;₁ பதிவூ செய்</strong> பொத்தானை அழுத்தவும்.');
+    } else {
+      btn.innerText = 'சாவி (K): OFF';
+      btn.className = 'btn btn-key-off';
+      if (dot) dot.setAttribute('fill', '#dc2626');
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'சோதனையைத் தொடர சாவியை (K) ON செய்யவும்.');
+    }
+    updateSimulation();
+  }
+
+  function getBalancingLengths(readingIdx, rhLevel) {
+    const baseL2 = 260 + readingIdx * 85 + ((currentTeam + rhLevel) % 9) * 6;
+    const clampedL2 = Math.min(720, baseL2);
+    const ratio = 1.32 + (((currentTeam * 3 + readingIdx + rhLevel) % 7) * 0.01);
+    const l1 = Math.min(940, Math.round(clampedL2 * ratio));
+    return { l1, l2: clampedL2 };
+  }
+
+  function selectCell(cellNum) {
+    if (cellNum === 1 && tempRow && tempRow.l1 !== null) {
+      setExplanation('warn', '⚠️ &ell;₁ ஏற்கனவே பதிவாகிவிட்டது', 'இப்போது டேனியல் மின்கலத்திற்கு (&ell;₂) மாறி &ell;₂ மதிப்பைப் பதிவு செய்யவும்.');
+      return;
+    }
+    activeCell = cellNum;
+    const b1 = document.getElementById('btnCell1');
+    const b2 = document.getElementById('btnCell2');
+    const switchBtn = document.getElementById('switchCellBtn');
+    const recBtn = document.getElementById('recordBtn');
+    const cellText = document.getElementById('activeCellText');
+    const linkM = document.getElementById('dpdtLinkM');
+    const linkN = document.getElementById('dpdtLinkN');
+
+    if (activeCell === 1) {
+      b1.classList.add('active-cell');
+      b2.classList.remove('active-cell');
+      switchBtn.innerHTML = '🔁 மின்கலம் மாற்று: &epsilon;₁ (லெக்லாஞ்சி)';
+      switchBtn.className = 'btn btn-cell-toggle';
+      recBtn.innerHTML = '📥 &ell;₁ (லெக்லாஞ்சி) பதிவூ செய்';
+      recBtn.className = 'btn btn-record-1';
+      cellText.innerHTML = 'லெக்லாஞ்சி (&epsilon;₁)';
+      cellText.style.color = '#7c3aed';
+      if (linkM && linkN) {
+        linkM.setAttribute('y2', '142');
+        linkN.setAttribute('y2', '142');
+      }
+    } else {
+      b2.classList.add('active-cell');
+      b1.classList.remove('active-cell');
+      switchBtn.innerHTML = '🔁 மின்கலம் மாற்று: &epsilon;₂ (டேனியல்)';
+      switchBtn.className = 'btn btn-cell-toggle cell2';
+      recBtn.innerHTML = '📥 &ell;₂ (டேனியல்) பதிவூ செய்';
+      recBtn.className = 'btn btn-record-2';
+      cellText.innerHTML = 'டேனியல் (&epsilon;₂)';
+      cellText.style.color = '#0369a1';
+      if (linkM && linkN) {
+        linkM.setAttribute('y2', '208');
+        linkN.setAttribute('y2', '208');
+      }
+    }
+    updateSimulation();
+  }
+
+  function toggleCell() {
+    if (!isAllConnected() || !isKeyOn) {
+      setExplanation('warn', '⚠️ மின்சுற்று / சாவி சரிபார்க்கவும்', 'அனைத்து கருவிகளையும் இணைத்து சாவியை (K) ON செய்த பிறகு மின்கலத்தை மாற்றவும்.');
+      return;
+    }
+    if (activeCell === 1) {
+      if (!tempRow || tempRow.l1 === null) {
+        setExplanation('warn', '⚠️ முதலில் &ell;₁ பதிவு செய்க', 'முதலில் லெக்லாஞ்சி மின்கலத்தின் சமன்செய் நீளம் &ell;₁-ஐப் பதிவு செய்யவும்.');
+        return;
+      }
+      selectCell(2);
+      setExplanation('', '🔁 டேனியல் மின்கலம் (&epsilon;₂) இணைக்கப்பட்டது', 'இப்போது டேனியல் மின்கலத்திற்கான சமன்செய் புள்ளியைக் கண்டறிந்து <strong>&ell;₂ பதிவூ செய்</strong> பொத்தானை அழுத்தவும்.');
+    } else {
+      if (tempRow && tempRow.l1 !== null) {
+        setExplanation('warn', '⚠️ &ell;₂ நிலுவையில் உள்ளது', 'முதலில் டேனியல் மின்கலத்திற்கான &ell;₂ மதிப்பைப் பதிவு செய்து முடிக்கவும்.');
+        return;
+      }
+      selectCell(1);
+      setExplanation('', '🔁 லெக்லாஞ்சி மின்கலம் (&epsilon;₁) இணைக்கப்பட்டது', 'லெக்லாஞ்சி மின்கலத்திற்கான &ell;₁ மதிப்பைப் பதிவு செய்யவும்.');
+    }
+  }
+
+  function onRhChange() {
+    if (tempRow && tempRow.l1 !== null) {
+      setExplanation('warn', '⚠️ Rh மாற்ற வேண்டாம்', 'முதலில் தற்போதைய அளவீட்டின் &ell;₂ மதிப்பைப் பதிவு செய்த பிறகு Rh மாற்றவும்.');
+      return;
+    }
+    clearPotTable();
+    updateSimulation();
+  }
+
+  function updateJockey(val) {
+    currentJockeyCm = parseInt(val);
+    document.getElementById('jockeyValDisplay').innerText = currentJockeyCm;
+    updateSimulation();
+  }
+
+  function jumpToNullPoint() {
+    if (!isAllConnected() || !isKeyOn) {
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'முதலில் அனைத்து கருவிகளையும் இணைத்து சாவியை (K) ON செய்யவும்.');
+      return;
+    }
+    const rhLevel = parseInt(document.getElementById('rhLevelSelect').value);
+    const idx = Math.min(5, potReadingsData.length);
+    const lengths = getBalancingLengths(idx, rhLevel);
+    const target = activeCell === 1 ? lengths.l1 : lengths.l2;
+    document.getElementById('jockeySlider').value = target;
+    updateJockey(target);
+  }
+
+  function updateSimulation() {
+    const needle = document.getElementById('galvoNeedle');
+    const liveLen = document.getElementById('liveLengthCm');
+    const liveDef = document.getElementById('liveDeflection');
+    const badge = document.getElementById('nullStatusBadge');
+    const jPoint = document.getElementById('jockeyPointSvg');
+    const jLabel = document.getElementById('jockeyLabelSvg');
+    const jWire = document.getElementById('jockeyWireSvg');
+    const hint = document.getElementById('targetHintText');
+
+    const svgX = 40 + (currentJockeyCm / 1000) * 475;
+    if (jPoint) jPoint.setAttribute('cx', svgX.toFixed(1));
+    if (jLabel) {
+      jLabel.setAttribute('x', svgX.toFixed(1));
+      jLabel.textContent = `J (${currentJockeyCm} cm)`;
+    }
+    if (jWire) {
+      jWire.setAttribute('d', `M 465,175 Q 485,145 ${svgX.toFixed(1)},95`);
+    }
+
+    liveLen.innerText = currentJockeyCm;
+
+    if (!isKeyOn || !isAllConnected()) {
+      needle.style.transform = 'rotate(0deg)';
+      liveDef.innerText = '0';
+      badge.className = 'null-badge';
+      badge.innerText = 'சாவி OFF / இணைப்பு இல்லை';
+      hint.innerText = '';
+      return;
+    }
+
+    const rhLevel = parseInt(document.getElementById('rhLevelSelect').value);
+    const idx = Math.min(5, potReadingsData.length);
+    const lengths = getBalancingLengths(idx, rhLevel);
+    const targetCm = activeCell === 1 ? lengths.l1 : lengths.l2;
+
+    hint.innerText = `(பரிந்துரை: ~${targetCm} cm)`;
+
+    const diff = currentJockeyCm - targetCm;
+    const defDiv = Math.max(-30, Math.min(30, Math.round(diff / 6)));
+    const angleDeg = (defDiv / 30) * 42;
+
+    needle.style.transform = `rotate(${angleDeg}deg)`;
+    liveDef.innerText = defDiv;
+
+    if (Math.abs(diff) <= 3) {
+      badge.className = 'null-badge balanced';
+      badge.innerText = '✅ சுழி விலகல் (Null Point ~ 0)';
+    } else {
+      badge.className = 'null-badge';
+      badge.innerText = diff < 0 ? '⬅️ தொடுசாவியை வலதுபுறம் நகர்த்தவும்' : '➡️ தொடுசாவியை இடதுபுறம் நகர்த்தவும்';
+    }
+  }
+
+  function recordLengthStep() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் அனைத்து 7 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    if (!isKeyOn) {
+      setExplanation('warn', '⚠️ சாவி OFF-ல் உள்ளது', 'சாவியை ON செய்த பிறகு அளவீட்டைப் பதிவு செய்யவும்.');
+      return;
+    }
+    if (potReadingsData.length >= 6) {
+      setExplanation('warn', '⚠️ 6 அளவீடுகள் முடிந்துவிட்டன', 'அட்டவணையில் 6 அளவீடுகளும் பதிவு செய்யப்பட்டுள்ளன.');
+      return;
+    }
+
+    if (activeCell === 1) {
+      if (tempRow && tempRow.l1 !== null) {
+        setExplanation('warn', '⚠️ &ell;₁ ஏற்கனவே பதிவாகிவிட்டது', 'இப்போது <strong>மின்கலம் மாற்று</strong> பொத்தானை அழுத்தி டேனியல் மின்கலத்திற்கு (&epsilon;₂) மாறவும்.');
+        return;
+      }
+      tempRow = { l1: currentJockeyCm, l2: null };
+      renderPotTable();
+      setExplanation('success', '✅ லெக்லாஞ்சி மின்கல நீளம் (&ell;₁) பதிவானது!', `&ell;₁ = ${currentJockeyCm} cm பதிவாகியது. இப்போது <strong>மின்கலம் மாற்று</strong> பொத்தானை அழுத்தி &ell;₂-ஐப் பதிவு செய்யவும்.`);
+    } else {
+      if (!tempRow || tempRow.l1 === null) {
+        setExplanation('warn', '⚠️ முதலில் &ell;₁ பதிவு செய்க', 'முதலில் லெக்லாஞ்சி மின்கலத்தின் சமன்செய் நீளம் &ell;₁-ஐப் பதிவு செய்யவும்.');
+        return;
+      }
+      const l1Val = tempRow.l1;
+      const l2Val = currentJockeyCm;
+      const ratioVal = l1Val / l2Val;
+
+      potReadingsData.push({
+        l1: l1Val,
+        l2: l2Val,
+        ratio: ratioVal.toFixed(3)
+      });
+
+      tempRow = null;
+
+      if (potReadingsData.length < 6) {
+        const nextRh = Math.min(6, potReadingsData.length + 1);
+        document.getElementById('rhLevelSelect').value = nextRh;
+      }
+
+      selectCell(1);
+      updateSimulation();
+
+      document.getElementById('recCountBadge').innerText = `${potReadingsData.length}/6`;
+      renderPotTable();
+      updateCalculations();
+
+      setExplanation('success', `✅ அளவீடு ${potReadingsData.length}/6 முழுமையாகப் பதிவானது!`, `&ell;₁ = ${l1Val} cm, &ell;₂ = ${l2Val} cm, தகவு = ${ratioVal.toFixed(3)} அட்டவணையில் சேர்க்கப்பட்டது.`);
+    }
+  }
+
+  function clearPotTable() {
+    potReadingsData = [];
+    tempRow = null;
+    selectCell(1);
+    updateSimulation();
+    document.getElementById('recCountBadge').innerText = '0/6';
+    renderPotTable();
+    updateCalculations();
+  }
+
+  function renderPotTable() {
+    const tbody = document.getElementById('potTableBody');
+    tbody.innerHTML = '';
+
+    for (let idx = 0; idx < 6; idx++) {
+      const row = potReadingsData[idx];
+      const tr = document.createElement('tr');
+      if (row) {
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${row.l1}</td>
+          <td>${row.l2}</td>
+          <td class="val-cell">${row.ratio}</td>
+        `;
+      } else if (idx === potReadingsData.length && tempRow !== null) {
+        tr.className = 'partial-row';
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="val-cell">${tempRow.l1}</td>
+          <td style="color:#d97706;">...</td>
+          <td>-</td>
+        `;
+      } else {
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>-</td><td>-</td><td>-</td>
+        `;
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  function updateCalculations() {
+    const indGrid = document.getElementById('individualCalcGrid');
+    const meanDiv = document.getElementById('meanRatioCalc');
+    const resRatio = document.getElementById('resRatio');
+
+    indGrid.innerHTML = '';
+    for (let idx = 0; idx < 6; idx++) {
+      const row = potReadingsData[idx];
+      const card = document.createElement('div');
+      card.className = 'calc-card';
+      if (row) {
+        card.innerHTML = `
+          <h4>${idx + 1}. அளவீடு ${idx + 1}</h4>
+          <div class="given-vals">&ell;<sub>1</sub> = ${row.l1} cm &nbsp;|&nbsp; &ell;<sub>2</sub> = ${row.l2} cm</div>
+          <div class="math-line">
+            <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = 
+            <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span> = 
+            <span class="frac"><span class="num">${row.l1}</span><span class="den">${row.l2}</span></span> = 
+            <strong style="color:#1e3a8a;">${row.ratio} அலகு இல்லை</strong>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <h4>${idx + 1}. அளவீடு ${idx + 1}</h4>
+          <div class="given-vals">&ell;<sub>1</sub> = ____ cm &nbsp;|&nbsp; &ell;<sub>2</sub> = ____ cm</div>
+          <div class="math-line">
+            <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = 
+            <span class="frac"><span class="num">&ell;<sub>1</sub></span><span class="den">&ell;<sub>2</sub></span></span> = 
+            <span class="frac"><span class="num">____</span><span class="den">____</span></span> = ____ அலகு இல்லை
+          </div>
+        `;
+      }
+      indGrid.appendChild(card);
+    }
+
+    if (potReadingsData.length > 0) {
+      const sumR = potReadingsData.reduce((acc, r) => acc + parseFloat(r.ratio), 0);
+      const meanR = sumR / potReadingsData.length;
+      const sumStr = potReadingsData.map(r => r.ratio).join(' + ');
+
+      meanDiv.innerHTML = `
+        சராசரி <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = 
+        <span class="frac"><span class="num">${sumStr}</span><span class="den">${potReadingsData.length}</span></span> = 
+        <span class="frac"><span class="num">${sumR.toFixed(3)}</span><span class="den">${potReadingsData.length}</span></span> = 
+        <strong style="color:#15803d; font-size:1.08rem;">${meanR.toFixed(3)} அலகு இல்லை</strong>
+      `;
+      resRatio.innerText = `${meanR.toFixed(3)} அலகு இல்லை`;
+    } else {
+      meanDiv.innerHTML = `சராசரி <span class="frac"><span class="num">&epsilon;<sub>1</sub></span><span class="den">&epsilon;<sub>2</sub></span></span> = <span class="frac"><span class="num">r₁ + r₂ + r₃ + r₄ + r₅ + r₆</span><span class="den">6</span></span> = ____ அலகு இல்லை`;
+      resRatio.innerText = '____ அலகு இல்லை';
+    }
+  }
+
+  function openViva() { document.getElementById('vivaModal').style.display = 'flex'; }
+  function closeViva() { document.getElementById('vivaModal').style.display = 'none'; }
+  function checkViva(btn, isCorrect, explanation) {
+    const fb = document.getElementById('vivaFeedback');
+    if (isCorrect) {
+      btn.style.background = '#dcfce7';
+      btn.style.borderColor = '#16a34a';
+      fb.style.background = '#f0fdf4';
+      fb.style.color = '#15803d';
+      fb.innerText = '✅ ' + explanation;
+    } else {
+      btn.style.background = '#fee2e2';
+      btn.style.borderColor = '#dc2626';
+      fb.style.background = '#fef2f2';
+      fb.style.color = '#b91c1c';
+      fb.innerText = '❌ ' + explanation;
+    }
+  }
+
+  refreshApparatusUI();
+  renderPotTable();
+  updateCalculations();
+  updateSimulation();
+</script>
+</body>
+</html>
